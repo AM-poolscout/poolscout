@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PoolScout — Solana pool due diligence</title>
+  <meta name="description" content="PoolScout: an autonomous agent that scans new Solana liquidity pools, scores their risk, and writes traceable due-diligence briefs." />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Offline snapshot (real captured GeckoTerminal responses). Loaded as a
+       script so it also works when index.html is opened directly via file://,
+       where fetch() of local files is blocked by browsers. -->
+  <script src="data/snapshot.js"></script>
+  <script>
+    // Optional user config (CoinGecko API key) — only loaded if the user has
+    // created config.js from config.example.js. Absent = keyless mode, which
+    // is fully supported.
+    (function () {
+      var s = document.createElement("script");
+      s.src = "config.js";
+      s.onerror = function () { /* config.js not present — running keyless */ };
+      document.head.appendChild(s);
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◍</span>
+      <div>
+        <h1>PoolScout</h1>
+        <p class="tagline">Solana new-pool due-diligence agent</p>
+      </div>
+    </div>
+    <div class="status-bar">
+      <span id="status-badge" class="badge badge--idle" title="">○ Idle</span>
+      <span id="last-scan" class="muted">Last scan: —</span>
+      <button id="run-btn" class="btn btn--primary">Run scan</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="col-main">
+      <div class="search-bar">
+        <input id="search-input" type="text" placeholder="Paste a Solana token address to investigate its pools…" spellcheck="false" />
+        <button id="search-btn" class="btn">Investigate</button>
+      </div>
+
+      <div id="daily-brief" class="panel" aria-live="polite"></div>
+
+      <div id="pools-grid" class="grid" aria-live="polite"></div>
+    </section>
+
+    <aside class="col-side">
+      <div class="panel log-panel">
+        <h2>Agent activity</h2>
+        <div id="agent-log" class="log" aria-live="polite"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>Market data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> &amp; <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">GeckoTerminal</a></span>
+    <span class="muted">Research &amp; monitoring only — PoolScout does not trade.</span>
+  </footer>
+
+  <!-- Detail drawer (memo + score breakdown + sources) -->
+  <div id="drawer" class="drawer hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Due-diligence memo">
+    <div id="drawer-overlay" class="drawer-overlay"></div>
+    <div class="drawer-panel">
+      <button id="drawer-close" class="drawer-close" aria-label="Close">×</button>
+      <div id="drawer-content"></div>
+    </div>
+  </div>
+
+  <noscript><p class="noscript">PoolScout needs JavaScript to run.</p></noscript>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

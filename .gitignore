@@ -1,0 +1,7 @@
+# Never commit API keys. config.js is where a user's own key would live.
+config.js
+.env
+
+# Editor/OS noise
+.DS_Store
+*.swp

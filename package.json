@@ -1,0 +1,13 @@
+{
+  "name": "poolscout",
+  "version": "1.0.0",
+  "description": "PoolScout — a Solana new-pool due-diligence agent for the CoinGecko Long Tail hackathon (AI Agents track).",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "capture": "node scripts/capture-snapshot.mjs",
+    "check": "node --check src/api.js && node --check src/scoring.js && node --check src/agent.js && node --check src/render.js && node --check src/main.js",
+    "score": "node scripts/exercise-scoring.mjs",
+    "serve": "python3 -m http.server 8000"
+  }
+}
