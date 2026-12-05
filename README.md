@@ -18,6 +18,10 @@ due-diligence memo where **every number is traceable to its source**
   CORS-blocked, or rate-limited. Numbers are never fabricated: live mode is live
   API output, snapshot mode is recorded API output.
 
+
+**▶ Live demo:** https://am-poolscout.github.io/poolscout/
+**🎬 Demo video (2:18):** https://am-poolscout.github.io/poolscout/demo.html
+
 ## Screenshots
 
 | Dashboard | Pool memo |
